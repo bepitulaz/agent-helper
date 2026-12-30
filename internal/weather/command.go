@@ -35,6 +35,8 @@ func NewCommand() *cobra.Command {
 		Aliases:       []string{"wx"},
 		Short:         "Look up current conditions and daily forecasts (Open-Meteo, no key)",
 		Long:          moduleLong,
+		Args:          cobra.NoArgs,
+		RunE:          func(cmd *cobra.Command, _ []string) error { return cmd.Help() },
 		SilenceErrors: true,
 		SilenceUsage:  true,
 	}
