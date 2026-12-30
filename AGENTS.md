@@ -522,7 +522,7 @@ agent-helper tallinn_transport route --from "Balti jaam" --to "Kadriorg" --json
 - **Input:** "which tram goes from Viru to Kadriorg, and what stops are in between?"
 - **Tool call:** `agent-helper tallinn_transport route --from Viru --to Kadriorg --json`
 - **Output:** `{"from_query":"Viru","to_query":"Kadriorg","from_stops":[{"name":"Viru",…}],"routes":[{"route_num":"3","transport":"tram","direction":"Kadriorg","board":{"name":"Viru"},"alight":{"name":"Kadriorg"},"hops":5}]}`
-- **Verify before trusting:** `--from`/`--to` match stop names as case-insensitive substrings, so confirm `from_stops[].name` / `to_stops[].name` are the stops you meant. An empty `routes` array is a valid "no single route connects these stops" (exit 0), not an error — `route` lists direct routes, not transfers.
+- **Verify before trusting:** `--from`/`--to` match stop names as case-insensitive substrings, so confirm `from_stops[].name` / `to_stops[].name` are the stops you meant. An empty `routes` array is a valid "no single route connects these stops" (exit 0), not an error — `route` lists direct routes, not transfers. An unknown group subcommand (e.g. `agent-helper tallinn_transport not_a_subcommand`) exits 2 with a diagnostic on stderr; the bare group and `--help` display help and exit 0.
 
 > **Base URL override (testing only):** set `TALLINN_TRANSPORT_BASE_URL` to point
 > the module at a different host. Leave it unset for normal use.
@@ -666,7 +666,7 @@ fi
 - **Input:** "what's the weather in Tallinn right now?"
 - **Tool call:** `agent-helper weather current Tallinn --json`
 - **Output:** `{"location":{"name":"Tallinn","country":"Estonia",…,"latitude":59.43696,"longitude":24.75353},"time":"2026-07-09T22:15","is_day":true,"weather_code":0,"condition":"Clear sky","temperature":18.0,"relative_humidity":82,"wind_speed":8.6,"units":{"temperature":"°C","wind_speed":"km/h","precipitation":"mm"}}`
-- **Verify before trusting:** the place name is geocoded to its **first** match — confirm `location.name`/`country` (and `latitude`/`longitude`) are the place you meant; the resolved location is also echoed to stderr. A `{"query":"…","found":false}` result (exit 0) means the name matched nothing, not a failure — retry with a more specific name or use `--lat`/`--lon`. Read numbers using the `units` object (they change with `--units`).
+- **Verify before trusting:** the place name is geocoded to its **first** match — confirm `location.name`/`country` (and `latitude`/`longitude`) are the place you meant; the resolved location is also echoed to stderr. A `{"query":"…","found":false}` result (exit 0) means the name matched nothing, not a failure — retry with a more specific name or use `--lat`/`--lon`. Read numbers using the `units` object (they change with `--units`). An unknown group subcommand (e.g. `agent-helper weather not_a_subcommand`) exits 2 with a diagnostic on stderr; the bare group and `--help` display help and exit 0.
 
 > **Base URL override (testing only):** set `WEATHER_BASE_URL` and/or
 > `WEATHER_GEOCODE_URL` to point the forecast and geocoding requests at a different
