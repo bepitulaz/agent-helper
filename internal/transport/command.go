@@ -22,6 +22,8 @@ func NewCommand() *cobra.Command {
 		Aliases:       []string{"tallinn-transport", "transport"},
 		Short:         "Plan routes, list departures, and describe Tallinn public-transport lines",
 		Long:          moduleLong,
+		Args:          cobra.NoArgs,
+		RunE:          func(cmd *cobra.Command, _ []string) error { return cmd.Help() },
 		SilenceErrors: true,
 		SilenceUsage:  true,
 	}
